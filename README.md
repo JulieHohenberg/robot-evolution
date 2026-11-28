@@ -1,4 +1,22 @@
-# gravity-evolution
+# What is the best way to learn to walk?
+
+Imagine two worlds. In one, a population of robots evolves over 30+ generations. None of them learns during its lifetime, but each generation inherits traits from its most successful predecessors.
+
+In the other, a single robot learns from its own experiences. It falls, gets back up, and gradually figures out how to walk through trial and error.
+
+**Who learns to walk better: an entire population evolving over generations, or one intelligent robot learning within a single lifetime?**
+
+Now, what happens when we take this experiment to the Moon?
+
+This project puts these two approaches to the test by training four robotic walking controllers from scratch across two gravity environments:
+
+**Genetic Algorithm:** Learning through evolution, natural selection, and mutation.
+
+**Proximal Policy Optimization (PPO):** Learning through experience, feedback, and reinforcement.
+
+The final experiment brings these robots together in an interactive race, where you can see which learning strategy produces the most successful walker.
+
+--
 
 This first step shows the same walking robot in Earth and Moon gravity using [CARL](https://github.com/automl/CARL) and its Box2D physics environment.
 
