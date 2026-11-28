@@ -15,19 +15,29 @@
 <body>
   <header class="topbar"><nav class="header-links" aria-label="Project links"><a class="api-link" href="/docs">API docs</a><a class="github-link" href="https://github.com/JulieHohenberg/gravity-evolution" aria-label="View project on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" width="22" height="22" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></nav></header>
   <main>
-    <section class="heading"><div><h1>How do robots learn to walk?</h1>
-      <p>Imagine two worlds.</p>
+    <section class="heading"><div><h1>What is the best way to learn to walk?</h1>
       <div class="training-story">
-      <p><strong>Genetic Algorithm:</strong> A population of robots tries to walk. Each robot uses the same controller for its entire trial. Over 30 generations, the best walkers pass on their controller traits, and small random mutations give the next generation new ways to move.</p>
-      <p><strong>Proximal Policy Optimization (PPO):</strong> The robot learns by doing. It takes a step, falls, and tries again. Feedback from each attempt helps it adjust how it moves. Which approach produces the better walker? We trained four controllers from scratch, one for each approach on Earth and on the Moon. Pick a world and race them to see how they compare.</p>
+        <section>
+          <h2>Genetic Algorithm</h2>
+          <p>A population of robots tries to walk. Each robot uses the same controller for its entire trial. Over 30 generations, the best walkers pass on their controller traits, and small random mutations give the next generation new ways to move.</p>
+        </section>
+        <section>
+          <h2>Proximal Policy Optimization (PPO)</h2>
+          <p>A single robot learns by doing. It takes a step, falls, and tries again. Feedback from each attempt helps it adjust how it moves. Which approach produces the better walker?</p>
+        </section>
     </div></div></section>
-    <p class="controller-explainer">The robots race under Earth gravity (9.81 m/s²) or Moon gravity (1.62 m/s²). Each robot senses its body angle, movement, joint positions, and the ground, but it is not told the gravity setting directly. Its controller tells four motors which way to turn and how much torque to allow at each joint.</p>
+    <section class="controller-explainer">
+      <h2>Earth vs. Moon</h2>
+      <p>Four controllers were trained from scratch, one for each approach on Earth and on the Moon. Each controller powers a separate robot in the race.</p>
+      <p>The robots race under Earth gravity (9.81 m/s²) or Moon gravity (1.62 m/s²). Each robot senses its body angle, movement, joint positions, and the ground, but it is not told the gravity setting directly. Its controller tells four motors which way to turn and how much torque to allow at each joint.</p>
+      <p>Pick a world and race them to see how they compare.</p>
+    </section>
     <div class="workspace">
       <aside class="setup" aria-label="Race setup">
         <div class="panel-title"><span>RACE SETUP</span></div>
         <div class="setup-section"><div class="section-heading"><div><h2>Pick a world</h2></div></div><div class="worlds" role="group" aria-label="Race environment"><button type="button" class="world active" data-planet="Earth" aria-pressed="true"><span class="planet earth" aria-hidden="true"></span><span class="world-copy"><strong>Earth</strong><small>9.81 m/s²</small></span><span class="world-check">✓</span></button><button type="button" class="world" data-planet="Moon" aria-pressed="false"><span class="planet moon" aria-hidden="true"></span><span class="world-copy"><strong>Moon</strong><small>1.62 m/s²</small></span><span class="world-check">✓</span></button></div></div>
         <div class="setup-section seed-section"><div class="section-heading"><div><h2>Race conditions</h2><p id="seed-help">The terrain is a series of ground heights about 0.47 m apart. The seed changes those heights and selects a starting push between −5 and 5 force units. Every racer gets the same conditions.</p></div></div><label for="seed">Random seed</label><div class="seed-controls"><input id="seed" type="number" min="0" max="4294967295" step="1" value="42" required aria-describedby="seed-help"><button id="random-seed" type="button">New random seed</button></div></div>
-        <div class="setup-section racers-section"><div class="section-heading"><div><h2>Choose racers</h2><p>Pick up to four. Their names show where they trained.</p></div></div><div id="models" class="model-list" aria-live="polite"><p class="loading">Finding racers…</p></div></div>
+        <div class="setup-section racers-section"><div class="section-heading"><div><h2>Choose racers</h2></div></div><div id="models" class="model-list" aria-live="polite"><p class="loading">Finding racers…</p></div></div>
         <div class="race-rules"><h3>Race rules</h3><p>Robots stop if they fall or run out of time after 32 seconds. The first to reach the finish about 84 m away wins. If nobody finishes, the furthest robot wins.</p></div>
         <div class="setup-bottom"><button type="button" id="start" class="start-button" disabled>START RACE</button><p id="setup-note">Choose at least one racer to begin.</p></div>
       </aside>
