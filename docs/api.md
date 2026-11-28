@@ -5,9 +5,7 @@ The API uses [FastAPI](https://github.com/fastapi/fastapi). [app.py](../app.py) 
 Start it from the project folder:
 
 ```bash
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m uvicorn app:app --host 127.0.0.1 --port 8000
+uv run uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
 Open `http://127.0.0.1:8000/docs` to try the endpoints. `GET /models` lists the four controllers and shows which saved files are available. The app uses locally trained controllers when available: `controller-earth.npy` and `controller-moon.npy` for genetic models, and the latest `final-model.zip` in `runs/` for PPO. Otherwise, it uses the copies in `models/`.

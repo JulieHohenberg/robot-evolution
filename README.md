@@ -6,16 +6,14 @@ Earth gravity is 9.81 m/s² and Moon gravity is 1.62 m/s²
 
 ## Set up on a Mac
 
-Open Terminal in this project folder. Python 3.9 or newer is required. Run these commands one at a time:
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and open Terminal in this project folder. Run these commands one at a time:
 
 ```bash
-python3 -m venv .venv
+uv sync
 source .venv/bin/activate
-python -m pip install swig
-python -m pip install -r requirements.txt
 ```
 
-A virtual environment keeps this project's packages separate from other projects. SWIG is a tool needed to build Box2D. If the installation asks for Apple's command line developer tools, install them with `xcode-select --install` and retry the last command.
+A virtual environment keeps this project's packages separate from other projects. If the Box2D build asks for Apple's command line developer tools, install them with `xcode-select --install` and retry `uv sync`.
 
 ## Run the simulation
 
@@ -53,10 +51,9 @@ The UI was polished in collaboration OpenAI's GPT-6.1 Terra and the [oil-ui skil
 
 ## Deploy on Vercel
 
-Connect the repository to Vercel and deploy it as a FastAPI app. Vercel uses Python 3.12 by default. The website and race API are served by `app.py`.
+Connect the repository to Vercel and deploy it as a FastAPI app. The website and race API are served by `app.py` on Python 3.12.
 
-- [requirements.txt](requirements.txt) lists the Python packages. Linux uses CPU-only PyTorch because races don't need GPU libraries.
-- [uv.toml](uv.toml) makes SWIG available when Vercel builds Box2D and points the installer to the CPU PyTorch packages.
+- [pyproject.toml](pyproject.toml) lists the Python packages, selects CPU-only PyTorch for Vercel, and makes SWIG available when building Box2D.
 - [vercel.json](vercel.json) allows a race request up to 60 seconds.
 - [models/](models/) contains copies of the four trained controllers so a deployment can run races. The app uses local training results when present and these copies otherwise. Replace the copies to deploy newly trained models; their contents are included in the repository.
 
