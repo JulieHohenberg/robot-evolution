@@ -28,13 +28,12 @@
     </div></div></section>
     <section class="controller-explainer">
       <h2>Earth vs. Moon</h2>
-      <p>Four controllers were trained from scratch, one for each approach on Earth and on the Moon. Each controller powers a separate robot in the race.</p>
-      <p>The robots race under Earth gravity (9.81 m/s²) or Moon gravity (1.62 m/s²). Each robot senses its body angle, movement, joint positions, and the ground, but it is not told the gravity setting directly. Its controller tells four motors which way to turn and how much torque to allow at each joint.</p>
+      <p>Four controllers were trained from scratch, one for each approach under Earth gravity (9.81 m/s²) and Moon gravity (1.62 m/s²). Each controller powers a separate robot in the race.</p>
+      <p>The robots race on Earth or the Moon. Each robot senses its body angle, movement, joint positions, and the ground, but it is not told the gravity setting directly. Its controller tells four motors which way to turn and how much torque to allow at each joint.</p>
       <p>Pick a world and race them to see how they compare.</p>
     </section>
     <div class="workspace">
       <aside class="setup" aria-label="Race setup">
-        <div class="panel-title"><span>RACE SETUP</span></div>
         <div class="setup-section"><div class="section-heading"><div><h2>Pick a world</h2></div></div><div class="worlds" role="group" aria-label="Race environment"><button type="button" class="world active" data-planet="Earth" aria-pressed="true"><span class="planet earth" aria-hidden="true"></span><span class="world-copy"><strong>Earth</strong><small>9.81 m/s²</small></span><span class="world-check">✓</span></button><button type="button" class="world" data-planet="Moon" aria-pressed="false"><span class="planet moon" aria-hidden="true"></span><span class="world-copy"><strong>Moon</strong><small>1.62 m/s²</small></span><span class="world-check">✓</span></button></div></div>
         <div class="setup-section seed-section"><div class="section-heading"><div><h2>Race conditions</h2><p id="seed-help">The terrain is a series of ground heights about 0.47 m apart. The seed changes those heights and selects a starting push between −5 and 5 force units. Every racer gets the same conditions.</p></div></div><label for="seed">Random seed</label><div class="seed-controls"><input id="seed" type="number" min="0" max="4294967295" step="1" value="42" required aria-describedby="seed-help"><button id="random-seed" type="button">New random seed</button></div></div>
         <div class="setup-section racers-section"><div class="section-heading"><div><h2>Choose racers</h2></div></div><div id="models" class="model-list" aria-live="polite"><p class="loading">Finding racers…</p></div></div>
