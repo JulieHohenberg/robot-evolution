@@ -16,7 +16,6 @@ FINISH_BONUS = 100  # Points for reaching the finish line.
 SPEED_BONUS = 0.1  # Extra points for each unused step out of 1,600.
 RACE_STEPS = 1600
 
-
 class WalkingRewards(gym.Wrapper):
     """Adjust rewards equally for genetic and PPO training."""
 
@@ -40,14 +39,12 @@ class WalkingRewards(gym.Wrapper):
                 reward += FINISH_BONUS + SPEED_BONUS * max(0, RACE_STEPS - self.steps)
         return observation, float(reward), terminated, truncated, info
 
-
 def make_environment(planet):
     """Create a walker with the chosen gravity and shared reward rules."""
     # Keep all settings available when CARL selects the context again on reset.
     context = CARLBipedalWalker.get_default_context()
     context["GRAVITY_Y"] = GRAVITY[planet]
     return WalkingRewards(CARLBipedalWalker(contexts={0: context}))
-
 
 def main():
     """Display the robot with an optional trained controller."""
@@ -107,7 +104,7 @@ def main():
             observation, _, terminated, truncated, _ = environment.step(action)
             finished = terminated or truncated
 
-        # CARL returns an image as an array. Pygame displays it in our window.
+        # CARL returns an image as an array. Pygame displays it in the window.
         image = environment.render()
         if planet == "Moon":
             # Replace the sky and ground colors to give the Moon a darker look.
@@ -136,7 +133,6 @@ def main():
     for environment in environments.values():
         environment.close()
     pygame.quit()
-
 
 if __name__ == "__main__":
     main()

@@ -6,7 +6,6 @@ import numpy as np
 
 from simulation import WalkingRewards, make_environment
 
-
 class FakeWalker(gym.Env):
     """Provide controlled outcomes for testing the reward changes."""
 
@@ -26,7 +25,6 @@ class FakeWalker(gym.Env):
     def step(self, action):
         """Return the configured simulator outcome."""
         return {}, self.reward, self.terminated, False, {}
-
 
 class RewardTest(unittest.TestCase):
     def test_rewards_work_after_repeated_resets(self):
@@ -79,7 +77,6 @@ class RewardTest(unittest.TestCase):
         env = WalkingRewards(base)
         env.reset()
         self.assertEqual(env.step(np.zeros(4))[1], 0)
-
 
 if __name__ == "__main__":
     unittest.main()

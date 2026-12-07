@@ -8,7 +8,6 @@ from stable_baselines3 import PPO
 import train_rl
 from simulation import make_environment
 
-
 class RLTest(unittest.TestCase):
     def test_training_saves_checkpoints_and_uses_sensor_readings(self):
         """Check saved models, scores, and motor commands from a short run."""
@@ -28,7 +27,6 @@ class RLTest(unittest.TestCase):
                 environment.step(action)
             finally:
                 environment.close()
-
 
 if __name__ == "__main__":
     unittest.main()

@@ -16,7 +16,6 @@ TOTAL_STEPS = 1_000_000  # TOTAL number of simulation steps used for training (a
 ROLLOUT_STEPS = 2048  # Steps collected before each PPO update.
 SAVE_EVERY = 20_480  # Steps between checkpoints and evaluations (once every 10 PPO updates, since each update uses 2048 steps).
 
-
 class WalkerObservations(gym.ObservationWrapper):
     """override built-in class to give PPO the robot's sensor readings instead of CARL's full context""" 
     def __init__(self, env):
@@ -33,7 +32,6 @@ class WalkerObservations(gym.ObservationWrapper):
         kwargs["seed"] = SEED
         return super().reset(**kwargs)
 
-
 def train(planet, steps):
     """Train PPO, saving checkpoints and evaluation scores along the way."""
     Path("runs").mkdir(exist_ok=True)
@@ -47,8 +45,10 @@ def train(planet, steps):
     }, indent=2) + "\n")
     print(f"saving PPO results to {run_dir}", flush=True)
     environment = Monitor(WalkerObservations(make_environment(planet)), str(run_dir / "training"))
+    # test on a separate copy of the practice course so testing can't reset the training walker
     evaluation = Monitor(WalkerObservations(make_environment(planet)))
     try:
+        # stable-baselines3 builds the neural network when we choose MlpPolicy
         model = PPO("MlpPolicy", environment, seed=SEED, n_steps=ROLLOUT_STEPS, device="cpu", verbose=1)
         callbacks = [
             CheckpointCallback(save_freq=SAVE_EVERY, save_path=str(run_dir), name_prefix="checkpoint"),
@@ -56,14 +56,13 @@ def train(planet, steps):
                          eval_freq=SAVE_EVERY, n_eval_episodes=1, deterministic=True),
         ]
 
-        # run the FULL PPO ALGO for the specified number of steps, saving checkpoints and evaluation scores along the way
+        # the callbacks save checkpoints and test the walker while it trains
         model.learn(total_timesteps=steps, callback=callbacks)
         model.save(run_dir / "final-model")
     finally:
         environment.close()
         evaluation.close()
     print(f"saved {run_dir / 'final-model.zip'}")
-
 
 def main():
     """Read training options and start PPO."""
@@ -74,7 +73,6 @@ def main():
     if args.steps < 1:
         parser.error("steps must be at least 1")
     train(args.planet, args.steps)
-
 
 if __name__ == "__main__":
     main()
