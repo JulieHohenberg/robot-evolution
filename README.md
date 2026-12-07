@@ -73,7 +73,7 @@ Connect the repository to Vercel and deploy it as a FastAPI app. The website and
 
 - [pyproject.toml](pyproject.toml) lists the Python packages, selects CPU-only PyTorch for Vercel, and makes SWIG available when building Box2D.
 - [vercel.json](vercel.json) allows a race request up to 60 seconds.
-- [models/](models/) contains copies of the four trained controllers so a deployment can run races. The app uses local training results when present and these copies otherwise. Replace the copies to deploy newly trained models; their contents are included in the repository.
+- [models/](models/) contains the four trained controllers used in local and deployed races. To race with a newly trained controller, copy it into models/ under the matching filename.
 
 Vercel's [Large Functions beta](https://vercel.com/changelog/vercel-functions-can-now-be-up-to-5-gb-in-package-size) may be needed if the installed packages exceed the standard size limit.
 
