@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from controller import WEIGHT_COUNT, motor_commands
+from genetic_controller import WEIGHT_COUNT, motor_commands
 from train_genetic import evaluate
 
 

@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from controller import WEIGHT_COUNT, motor_commands
+from genetic_controller import WEIGHT_COUNT, motor_commands
 from simulation import FINISH_BONUS, GRAVITY, MOTOR_PENALTY_SCALE, RACE_STEPS, SEED, SPEED_BONUS, make_environment
 
 POPULATION = 30  # Number of controllers tested per generation.

@@ -17,7 +17,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, model_validator
 from stable_baselines3 import PPO
 
-from controller import WEIGHT_COUNT, motor_commands
+from genetic_controller import WEIGHT_COUNT, motor_commands
 from simulation import GRAVITY, SEED, make_environment
 
 ROOT = Path(__file__).resolve().parent

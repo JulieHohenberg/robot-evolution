@@ -5,16 +5,18 @@ import numpy as np
 INPUTS = 24
 HIDDEN = 16
 OUTPUTS = 4
+# each connection has a weight and each hidden or output neuron has a bias
 WEIGHT_COUNT = INPUTS * HIDDEN + HIDDEN + HIDDEN * OUTPUTS + OUTPUTS
 
-# take robot's sensor readings and the weights of the neural network to calculate the motor commands for the robot
+# turn the robot's sensor readings into four motor commands
 def motor_commands(observation, weights):
-    # The flat list lets the genetic algorithm change all weights together.
+    # breeding uses one flat list, so split it into the two layers here
     split = INPUTS * HIDDEN
     hidden_weights = weights[:split].reshape(INPUTS, HIDDEN)
     hidden_bias = weights[split:split + HIDDEN]
     split += HIDDEN
     output_weights = weights[split:split + HIDDEN * OUTPUTS].reshape(HIDDEN, OUTPUTS)
     output_bias = weights[split + HIDDEN * OUTPUTS:]
-    hidden = np.tanh(observation["obs"] @ hidden_weights + hidden_bias)
+    hidden = np.tanh(observation["obs"] @ hidden_weights + hidden_bias)  # mix the sensor readings and add each neuron's bias
+    # tanh keeps each motor command between -1 and 1
     return np.tanh(hidden @ output_weights + output_bias).astype(np.float32)

@@ -1,6 +1,6 @@
 # Genetic algorithm
 
-The genetic algorithm trains the neural network by trying different weights and keeping the controllers that score best. [train_genetic.py](../train_genetic.py) runs the algorithm, using [controller.py](../controller.py) for motor commands (putting neural net in inference) and [simulation.py](../simulation.py) to create the environment.
+The genetic algorithm trains the neural network by trying different weights and keeping the controllers that score best. [train_genetic.py](../train_genetic.py) runs the algorithm, using [genetic_controller.py](../genetic_controller.py) for motor commands (putting neural net in inference) and [simulation.py](../simulation.py) to create the environment.
 
 ## How it works
 

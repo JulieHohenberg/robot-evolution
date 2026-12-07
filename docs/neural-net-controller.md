@@ -1,6 +1,6 @@
 # Neural network controller
 
-The genetic controller is a small neural network in [controller.py](../controller.py). It has 24 inputs, a layer of 16 hidden neurons, and four outputs. PPO uses its own neural network with the same inputs and outputs.
+The genetic controller is a small neural network in [genetic_controller.py](../genetic_controller.py). It has 24 inputs, a layer of 16 hidden neurons, and four outputs. PPO uses its own neural network with the same inputs and outputs.
 
 ## What the robot senses
 

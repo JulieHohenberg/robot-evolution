@@ -2,7 +2,7 @@
 
 We use Proximal Policy Optimization (PPO) from [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3) to train a walking controller. [train_rl.py](../train_rl.py) sets up training, and [simulation.py](../simulation.py) displays the trained model.
 
-Stable-Baselines3 provides PPO and its neural network controller. Its built-in `model.learn()` runs the training loop and updates the network. Our code connects it to the CARL simulation, selects gravity, and saves models and scores. This network is separate from the one in [controller.py](../controller.py), which we use for the genetic algorithm.
+Stable-Baselines3 provides PPO and its neural network controller. Its built-in `model.learn()` runs the training loop and updates the network. Our code connects it to the CARL simulation, selects gravity, and saves models and scores. This network is separate from the one in [genetic_controller.py](../genetic_controller.py), which we use for the genetic algorithm.
 
 ## How PPO works
 

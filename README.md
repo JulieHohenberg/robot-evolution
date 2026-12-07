@@ -80,7 +80,7 @@ Vercel's [Large Functions beta](https://vercel.com/changelog/vercel-functions-ca
 ## Python files
 
 - [simulation.py](simulation.py) sets up Earth and Moon gravity and displays the robot.
-- [controller.py](controller.py) turns the robot's sensor readings into motor commands using a neural network (puts neural net into INFERENCE MODE).
+- [genetic_controller.py](genetic_controller.py) turns the robot's sensor readings into motor commands using a neural network (puts neural net into INFERENCE MODE).
 - [train_genetic.py](train_genetic.py) trains the controller with a genetic algorithm.
 - [train_rl.py](train_rl.py) trains a controller with PPO.
 - [app.py](app.py) provides the race API.

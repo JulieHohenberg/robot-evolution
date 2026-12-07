@@ -6,7 +6,7 @@ import gymnasium as gym
 import numpy as np
 import pygame
 from carl.envs.gymnasium.box2d.carl_bipedal_walker import CARLBipedalWalker
-from controller import WEIGHT_COUNT, motor_commands
+from genetic_controller import WEIGHT_COUNT, motor_commands
 
 # Gravity is measured in meters per second squared. Negative means downward.
 GRAVITY = {"Earth": -9.81, "Moon": -1.62}

@@ -8,7 +8,7 @@ import numpy as np
 from fastapi.testclient import TestClient
 
 import app
-from controller import WEIGHT_COUNT
+from genetic_controller import WEIGHT_COUNT
 
 
 class RaceAPITest(unittest.TestCase):
