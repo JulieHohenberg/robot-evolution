@@ -4,3 +4,11 @@ __pycache__/
 .DS_Store
 controller-*.npy
 runs/
+
+/evals/evaluation-*/
+/evals/races/*
+/evals/gait/*
+!/evals/races/evaluate.py
+!/evals/races/visualizations.ipynb
+!/evals/gait/gait.py
+!/evals/gait/compare_gait.py

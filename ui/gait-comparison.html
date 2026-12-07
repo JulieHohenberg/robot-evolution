@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the walkers move</title>
+<style>
+body {max-width: 1080px; margin: 2rem auto; padding: 0 1rem; font: 16px system-ui,sans-serif; color: #162e37; background: #f2f6f5}
+h1,h2,h3 {line-height: 1.18}
+section {margin: 1rem 0; padding: 1rem; background: white; border: 1px solid #c9d8d7; border-radius: .65rem}
+.grid {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem}
+article {min-width: 0; border-top: 3px solid #16796f}
+canvas {width: 100%; height: auto; display: block; background: #edf4f3}
+select,button,input {font: inherit; max-width: 100%}
+input {width: min(390px,60vw); vertical-align: middle}
+dl {display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; font-variant-numeric: tabular-nums}
+dd {margin: 0; font-weight: 650}
+small {display: block; margin: .6rem 0}
+@media(max-width: 620px) {.grid {gap: .55rem} dl {display: block} dd {margin-bottom: .35rem}}
+</style>
+<h1>How the walkers move</h1>
+<p>Each pair plays on one shared course. The numbers below the replay summarize five held-out courses.</p>
+<label>Comparison <select id="finding"></select></label>
+<section>
+<h2 id="title"></h2>
+<p id="explanation"></p>
+<p><button id="play">Play</button> <label>Replay time <input id="time" type="range" min="0" value="0"></label> <output id="clock"></output></p>
+<label>Movement trace <select id="trace">
+<option value="3">Foot contact</option><option value="1">Joint angles (rad)</option><option value="2">Motor commands (−1 to 1)</option>
+</select></label>
+<p id="legend"></p>
+<div class="grid" id="sides"></div>
+</section>
+<template id="side">
+<article>
+<h3></h3>
+<p class="checkpoint"></p>
+<canvas class="walker" width="500" height="175" aria-label="Walker animation"></canvas>
+<small class="progress"></small>
+<canvas class="signal" width="500" height="120" aria-label="Movement trace with time cursor"></canvas>
+<dl></dl>
+</article>
+</template>
+<script type="application/json" id="data">GAIT_COMPARISON_DATA</script>
+<script>
+const $ = id => document.getElementById(id);
+const findings = JSON.parse($("data").textContent);
+const palette = ["#12639b", "#a64424", "#16735b", "#75469c"];
+const metrics = [
+  ["Mean distance", "mean_distance_m", " m"],
+  ["Finishes", "finishes", " trials"],
+  ["Falls", "falls", " trials"],
+  ["Mean stride", "mean_mean_stride_m", " m"],
+  ["Alternating touchdowns", "mean_alternating_touchdowns_pct", "%"],
+  ["Foot 1 in contact", "mean_foot_1_contact_pct", "%"],
+  ["Foot 2 in contact", "mean_foot_2_contact_pct", "%"],
+  ["Both feet in contact", "mean_both_feet_contact_pct", "%"],
+  ["Commands near limit", "mean_motor_at_limit_pct", "%"],
+];
+$("finding").replaceChildren(...findings.map((finding, index) => new Option(finding.title,index)));
+let sides, timer;
+function pause() {
+  clearInterval(timer);
+  timer = null;
+  $("play").textContent = "Play";
+}
+function shape(ctx, points, x, y, fill) {
+  ctx.beginPath();
+  points.forEach(([px,py], index) => index ? ctx.lineTo(x(px),y(py)) : ctx.moveTo(x(px),y(py)));
+  if (fill) {ctx.closePath();ctx.fillStyle=fill;ctx.fill();}
+  ctx.stroke();
+}
+function renderSide({replay, node}, step, column) {
+  const local = Math.min(step,replay.trace.length);
+  const sample = replay.trace[local-1];
+  const frame = replay.frames[replay.frames.findIndex(frame => frame.step > local) - 1] ?? replay.frames.at(-1);
+  const cv = node.querySelector(".walker"), ctx = cv.getContext("2d");
+  const [cx,cy] = frame.body[0][0];
+  const x = value => cv.width/2+(value-cx)*55;
+  const y = value => cv.height/2-(value-cy)*55;
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.strokeStyle="#34515b";
+  shape(ctx,replay.terrain,x,y);
+  frame.body.forEach((part,i) => shape(ctx,part,x,y,["#243b46",...palette][i]));
+  const status = step >= replay.trace.length ? " · "+replay.status.replaceAll("_"," ") : "";
+  node.querySelector(".progress").textContent = `${(sample?.[0] ?? 0).toFixed(2)} m at ${(local/50).toFixed(2)} s${status}`;
+
+  const graph = node.querySelector(".signal"), chart = graph.getContext("2d");
+  const limit = +$("time").max;
+  const px = i => 32+(graph.width-44)*i/limit;
+  const bounds = column===1 ? [-2.5,2.5] : column===2 ? [-1,1] : [0,3];
+  const py = value => 10+(graph.height-30)*(bounds[1]-value)/(bounds[1]-bounds[0]);
+  chart.clearRect(0,0,graph.width,graph.height);
+  chart.font="11px system-ui";
+  const ticks=column===3 ? [0,1,2,3] : [bounds[0],0,bounds[1]];
+  ticks.forEach(tick => {
+    chart.strokeStyle="#c8d6d6";chart.fillStyle="#263e48";
+    shape(chart,[[0,tick],[limit,tick]],px,py);
+    chart.fillText(tick,6,py(tick)+4);
+  });
+  chart.fillText("0 s",32,graph.height-4);
+  chart.fillText(`${(limit/50).toFixed(1)} s`,graph.width-45,graph.height-4);
+  for(let i=0;i<(column===3?2:4);i++) {
+    chart.strokeStyle=palette[column===3?i*2:i];
+    shape(chart,replay.trace.map((sample,index)=>[index+1,Number(sample[column][i])+(column===3?i*2:0)]),px,py);
+  }
+  chart.strokeStyle="#162e37";
+  shape(chart,[[step,bounds[0]],[step,bounds[1]]],px,py);
+}
+function render() {
+  const step=+$("time").value, column=+$("trace").value;
+  $("clock").value=`${(step/50).toFixed(2)} s`;
+  const labels=column===3 ? ["Foot 1 (0 off, 1 on)","Foot 2 (2 off, 3 on)"] : ["Hip 1","Knee 1","Hip 2","Knee 2"];
+  $("legend").replaceChildren(...labels.map((label,i)=>{
+    const span=document.createElement("span");span.style.color=palette[column===3?i*2:i];
+    span.textContent=`● ${label}  `;return span;
+  }));
+  sides.forEach(side=>renderSide(side,step,column));
+}
+function selectFinding() {
+  pause();
+  const finding=findings[$("finding").value];
+  $("title").textContent=finding.title;
+  $("explanation").textContent=finding.explanation;
+  sides=finding.sides.map(({replay,stats})=>{
+    const node=$("side").content.firstElementChild.cloneNode(true);
+    const method=replay.method==="ppo"?"PPO":"Genetic";
+    node.querySelector("h3").textContent=`${method} · trained on ${replay.trained_on}`;
+    node.querySelector(".checkpoint").textContent=`Tested on ${replay.environment} · ${replay.period} checkpoint · ${replay.stage.toLocaleString()} ${replay.stage_unit.replaceAll("_"," ")}`;
+    for(const [label,key,suffix] of metrics) {
+      const term=document.createElement("dt"), value=document.createElement("dd");
+      term.textContent=label;
+      value.textContent=stats[key]==null?"No measurement":suffix===" trials" ?
+        `${stats[key]} / ${stats.trials}` : `${stats[key].toFixed(2)}${suffix}`;
+      node.querySelector("dl").append(term,value);
+    }
+    return {replay,node};
+  });
+  $("sides").replaceChildren(...sides.map(side=>side.node));
+  $("time").max=Math.max(...sides.map(side=>side.replay.trace.length));
+  $("time").value=0;
+  render();
+}
+$("finding").onchange=selectFinding;
+$("trace").onchange=render;
+$("time").oninput=()=>{pause();render();};
+$("play").onclick=()=>{
+  if(timer){pause();return;}
+  if(+$("time").value>=+$("time").max) $("time").value=0;
+  const start=performance.now()-20*+$("time").value;
+  $("play").textContent="Pause";
+  timer=setInterval(()=>{
+    $("time").value=Math.min(+$("time").max,Math.floor((performance.now()-start)/20));
+    render();
+    if(+$("time").value>=+$("time").max) pause();
+  },40);
+};
+selectFinding();
+</script>
+</html>

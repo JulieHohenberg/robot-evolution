@@ -59,6 +59,10 @@ To train with PPO instead, run `python train_rl.py --planet Earth` or `python tr
 
 See [the neural network](docs/neural-net-controller.md), [genetic algorithm](docs/genetic-algo.md), and [reinforcement learning](docs/rl-algo.md) for details.
 
+## Evaluate controllers
+
+Run `python -m evals.races.evaluate` to race saved controllers and measure each training stage. See [evals.md](docs/evals.md) for options and result files.
+
 ## Race API
 
 Run `python -m uvicorn app:app` and open `http://127.0.0.1:8000` to use the race interface. Open `http://127.0.0.1:8000/docs` to test the API. See [api.md](docs/api.md) for the model choices and request format.
