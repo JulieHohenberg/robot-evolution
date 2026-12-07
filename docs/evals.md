@@ -10,7 +10,7 @@ For the checkpoint tests, I reused the first five of the 50 held-out seeds for e
 
 ## Where to find the results
 
-The saved CSVs and generated HTML reports are local outputs. The notebook needs the race CSVs in evals/races/ and the checkpoint CSVs in evals/gait/.
+The HTML reports open directly in a browser. The notebook reads the saved race and checkpoint CSVs in the folders below. Its training reward plots use the four matching training logs in runs/.
 
 ### evals/races/
 

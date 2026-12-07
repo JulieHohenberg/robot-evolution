@@ -1,0 +1,9 @@
+environment,model,wins_including_ties,win_share_pct,trials,finishes,falls,mean_distance_m,median_distance_m,mean_reward,median_finish_seconds
+Earth,genetic-earth,0,0,50,0,2,2.222032,2.13445,-2.17564,
+Earth,genetic-moon,0,0,50,0,34,-0.986714,-2.5425500000000003,-81.083538,
+Earth,ppo-earth,50,100.0,50,47,3,81.901448,84.0382,452.907942,24.24
+Earth,ppo-moon,0,0,50,0,0,5.654292,4.248,-8.07787,
+Moon,genetic-earth,0,0,50,0,50,1.170174,1.1707999999999998,-115.033986,
+Moon,genetic-moon,1,2.0,50,0,35,8.006008,5.01205,-46.53419,
+Moon,ppo-earth,1,2.0,50,0,50,10.937602,8.762599999999999,-74.080426,
+Moon,ppo-moon,48,96.0,50,34,16,71.165094,84.03325000000001,349.785626,22.75
