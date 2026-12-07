@@ -6,7 +6,7 @@ In the other, a single robot learns from its own experiences. It falls, gets bac
 
 **Who learns to walk better: an entire population evolving over generations, or one intelligent robot learning within a single lifetime?**
 
-Now, what happens when we take this experiment to the Moon?
+Now, what happens when I take this experiment to the Moon?
 
 This project puts these two approaches to the test by training four robotic walking controllers from scratch across two gravity environments:
 
@@ -67,13 +67,13 @@ Run `python -m evals.races.evaluate` to race saved controllers and measure each 
 
 Run `python -m uvicorn app:app` and open `http://127.0.0.1:8000` to use the race interface. Open `http://127.0.0.1:8000/docs` to test the API. See [api.md](docs/api.md) for the model choices and request format.
 
-## UI collaborator
+## Credits
 
-The UI was polished in collaboration OpenAI's GPT-6.1 Terra and the [oil-ui skill](https://github.com/oil-oil/oil-ui/blob/main/SKILL.md).
+I collaborated with OpenAI's GPT-6.1 Terra on parts of this project, including the HTML, UI, and documentation. I also used the [oil-ui skill](https://github.com/oil-oil/oil-ui/blob/main/SKILL.md) for the interface.
 
 ## Deploy on Vercel
 
-Connect the repository to Vercel and deploy it as a FastAPI app. The website and race API are served by `app.py` on Python 3.12.
+Connect the repository to Vercel and deploy it as a FastAPI app. The website and race API are served by app.py on Python 3.12.
 
 - [pyproject.toml](pyproject.toml) lists the Python packages, selects CPU-only PyTorch for Vercel, and makes SWIG available when building Box2D.
 - [vercel.json](vercel.json) allows a race request up to 60 seconds.

@@ -14,7 +14,7 @@ The simulator scales some speeds and represents each knee angle as its actual an
 
 ## How it moves
 
-The network turns those readings into four **motor commands**, in order: leg 1 hip, leg 1 knee, leg 2 hip, and leg 2 knee. Each command ranges from −1 to 1. Its sign chooses the motor's direction, and its size sets the maximum torque, or turning force, the motor can use. A command of 0 turns that motor off.
+The network turns those readings into four **motor commands**, in order: leg 1 hip, leg 1 knee, leg 2 hip, and leg 2 knee. Each command ranges from −1 to 1. Its sign chooses the motor's direction, and its size sets the maximum torque, or turning force, the motor can use. Each joint has a maximum of 80 newton-meters of torque. A command of 0.5 allows up to 40 newton-meters, and a command of 0 applies no motor torque.
 
 The network does not output target angles. The physics simulation applies the commands, moves the robot, and returns new joint angles and other readings. The controller uses those readings to choose the next commands.
 
