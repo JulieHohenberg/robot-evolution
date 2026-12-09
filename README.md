@@ -18,7 +18,7 @@ The final experiment brings these robots together in an interactive race, where 
 
 --
 
-This first step shows the same walking robot in Earth and Moon gravity using [CARL](https://github.com/automl/CARL) and its Box2D physics environment.
+The simulation uses [CARL](https://github.com/automl/CARL) to run the same walking robot under Earth and Moon gravity. CARL builds on [Gymnasium’s BipedalWalker environment](https://github.com/Farama-Foundation/Gymnasium/blob/main/gymnasium/envs/box2d/bipedal_walker.py), which uses [Box2D](https://github.com/erincatto/box2d) for physics. PPO training uses [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3).
 
 Earth gravity is 9.81 m/s² and Moon gravity is 1.62 m/s²
 
